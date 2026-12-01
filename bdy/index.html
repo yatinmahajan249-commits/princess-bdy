@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0818" />
+  <title>PRINCESS (Kaddu) — The Birthday Cut</title>
+  <meta name="description" content="A chaotic, cinematic birthday tribute for Princess (Kaddu) from her brother." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="is-locked">
+  <!-- Subtle animated 35mm film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
+
+  <!-- Top Minimal Floating Audio Control & Progress -->
+  <header class="cinema-hud" id="cinema-hud">
+    <div class="hud-left">
+      <span class="hud-heart" aria-hidden="true">♥</span>
+      <span class="hud-label">For Princess (Kaddu)</span>
+      <span class="hud-timecode" id="hud-timecode" hidden></span>
+    </div>
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="toggle-audio" aria-pressed="false" title="Toggle gentle music">
+        <span class="audio-icon" aria-hidden="true">♪</span>
+        <span class="btn-text">Music: Off</span>
+      </button>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       OPENING CURTAIN (COSMIC STARLIGHT & LOVABLE INTRO)
+  ==================================================================== -->
+  <section class="opening-curtain" id="opening-curtain" aria-label="Opening Welcome">
+    <div class="curtain-stage">
+      <!-- Phase 1: Welcome Card -->
+      <div class="studio-card" id="studio-card">
+        <p class="eyebrow soft-tag">A GESTURE OF LOVE CREATED BY YOUR ALOO</p>
+        <div class="curtain-heart" aria-hidden="true">♥</div>
+        <h1 class="curtain-title">
+          <span class="title-hero">Princess.</span>
+          <span class="title-aka">For my favorite sister ( Kaddu )</span>
+        </h1>
+        <p class="curtain-logline">
+          The universe has completed another trip around the sun with you in it.
+          Unfortunately for your brother, you're still his little kiddo.
+        </p>
+
+        <div class="curtain-cta-group">
+          <button type="button" class="btn-premiere" id="start-premiere-btn">
+            <span>Open your birthday Baccha</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+          <button type="button" class="btn-ghost" id="skip-intro-btn">
+            Scroll to enter the madness ↓
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase 2: Countdown Overlay -->
+      <div class="countdown-sequence" id="countdown-sequence" hidden aria-hidden="true">
+        <div class="countdown-circle">
+          <span class="countdown-number" id="countdown-number">3</span>
+        </div>
+        <p class="soft-tag countdown-caption" id="countdown-caption">Calibrating Princess &amp; Chaos levels...</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-story">
+    <!-- ===================================================================
+         HERO POSTER SECTION
+    ==================================================================== -->
+    <section class="section hero-poster" id="hero">
+      <div class="container hero-centered">
+        <div class="hero-copy" data-reveal>
+          <p class="scene-tag soft-tag">CHAPTER 01 • THE MAIN CHARACTER (kaddu and aloo)</p>
+          <h2 class="display-xl">
+            A little bit of magic.<br />
+            <em>A whole lot of drama.</em>
+          </h2>
+          <p class="lead-text">
+            Some people make memories. We make stories that need a disclaimer, a replay button,
+            and at least three witnesses — especially when your brother calls you <strong>DUMBOO</strong>.
+          </p>
+        </div>
+
+        <!-- Hero Featured Portrait Frame -->
+        <div class="hero-frame-wrap" data-reveal>
+          <figure class="cinema-frame hero-featured-frame" data-photo-id="hero-portrait">
+            <div class="photo-slot" tabindex="0" role="button" aria-label="View first photo of Princess and her brother">
+              <div class="photo-backdrop" style="background-image: url('images/first-photo.jpg')" aria-hidden="true"></div>
+              <img class="uploaded-photo contain-photo" src="images/first-photo.jpg"
+                alt="First photo of Princess and her brother" />
+            </div>
+            <figcaption class="frame-caption">
+              <p class="caption-text handwritten">
+                First Photo — cozy sweaters, sweet vibes, and my favorite sister ♥
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT I: DEDICATED PHOTO SPOTLIGHT + BROTHER'S REPORT
+    ==================================================================== -->
+    <section class="section spotlight-section" id="act-spotlight">
+      <div class="container spotlight-stack">
+        <div class="section-header centered-header" data-reveal>
+          <p class="scene-tag soft-tag">CHAPTER 02 • SPECIAL SPOTLIGHT</p>
+          <h2 class="display-lg">Certified Main Character Energy</h2>
+          <p class="section-sub">
+            Where the main character energy officially began — tiny Kaddu in all her glory.
+          </p>
+        </div>
+
+        <!-- Childhood Spotlight Frame -->
+        <figure class="cinema-frame spotlight-frame" id="spotlight-photo-frame" data-photo-id="spotlight-portrait" data-reveal>
+          <div class="photo-slot spotlight-slot" tabindex="0" role="button" aria-label="View childhood photo of Princess">
+            <div class="photo-backdrop" style="background-image: url('images/childhood-kaddu.jpg')" aria-hidden="true"></div>
+            <img
+              class="uploaded-photo contain-photo"
+              src="images/childhood-kaddu.jpg"
+              alt="Childhood photo of Princess (Kaddu)"
+            />
+          </div>
+          <figcaption class="frame-caption">
+            <p class="caption-text handwritten">
+              Where the Chaos officially began — tiny Kaddu, same big eyes ♥
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Official Report Glass Card -->
+        <div class="report-card" data-reveal>
+          <p>
+            <strong>Official report:</strong> Subject (<em>Princess</em>, also known as <em>Kaddu</em>) is dangerously
+            funny,
+            occasionally dramatic, permanently lovable, and has an impressive ability to turn an ordinary day into a
+            full-blown episode. And that favorite selfie? Keeping it forever. No cure required. Do not change. ❤️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT II: THE MEMORY GALLERY
+    ==================================================================== -->
+    <section class="section gallery-section" id="act-memories">
+      <div class="container">
+        <div class="section-header centered-header" data-reveal>
+          <p class="scene-tag soft-tag">CHAPTER 03 • FAVORITE MOMENTS</p>
+          <h2 class="display-lg">Proof That Life Is Better With You</h2>
+          <p class="section-sub">
+            Every chaotic chapter, sunflower smile, and unfiltered Kaddu moment — tap any photo to view it up close.
+          </p>
+        </div>
+
+        <!-- Memory Frames Grid -->
+        <div class="memory-grid" id="memory-grid">
+          <!-- Populated with embedded images via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT II.V: INTERACTIVE SCRAPBOOK COLLAGE (HOVER TO ZOOM OUT)
+    ==================================================================== -->
+    <section class="section collage-section" id="act-collage">
+      <div class="container">
+        <div class="section-header centered-header" data-reveal>
+          <p class="scene-tag soft-tag">SCRAPBOOK • US &amp; KADDU</p>
+          <h2 class="display-lg">Little Polaroids of Us &amp; You</h2>
+          <p class="section-sub">
+            Hover over any Polaroid to gently zoom out and reveal the full memory — or tap to view it up close ✨
+          </p>
+        </div>
+
+        <div class="scrapbook-collage" id="scrapbook-collage" data-reveal>
+          <!-- Populated with 7 interactive Polaroid cards via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERMISSION: CINEMA TICKET DISPENSER (FUNNY + SWEET ORACLE)
+    ==================================================================== -->
+    <section class="section intermission-section" id="act-intermission" data-scene="INTERMISSION // CONFESSIONS">
+      <div class="container intermission-box" data-reveal>
+        <div class="intermission-left">
+          <p class="scene-tag soft-tag">INTERMISSION • BROTHER'S CONFESSIONS</p>
+          <h2 class="display-lg">Press for an Honest Brother Note</h2>
+          <p class="section-sub">
+            Because as your brother, I'm legally obligated to tease you before saying anything sweet — tap for an
+            unfiltered truth for Kaddu.
+          </p>
+          <button type="button" class="btn-premiere" id="dispense-ticket-btn">
+            <span>Reveal a Sweet Truth ✨</span>
+          </button>
+        </div>
+
+        <div class="intermission-right">
+          <div class="ticket-slot" aria-hidden="true"></div>
+          <div class="cinema-ticket" id="cinema-ticket" aria-live="polite">
+            <div class="ticket-stub soft-tag">FOR MY SISTER • PRINCESS (KADDU)</div>
+            <p class="ticket-message" id="ticket-message">
+              "You're annoying 12% of the time, pure Chaos 88% of the time, and my favorite sister 100% of the time."
+            </p>
+            <div class="ticket-footer soft-tag">
+              <span id="ticket-serial">NO. 001</span>
+              <span>FROM YOUR BROTHER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT III: THE EMOTIONAL TURN (LETTER TO PRINCESS)
+    ==================================================================== -->
+    <section class="section letter-section" id="act-letter" data-scene="SCENE 04 // THE QUIET PART">
+      <div class="container letter-container">
+        <div class="letter-paper" data-reveal>
+          <div class="letter-header">
+            <span class="soft-tag scene-tag">CHAPTER 04 • FROM YOUR BROTHER</span>
+            <h2 class="display-lg handwritten letter-hand-title">Things I may never say out loud...</h2>
+          </div>
+
+          <div class="letter-body">
+            <div class="letter-editable">
+              <p>
+                I'm proud of you — even on the days you don't feel proud of yourself.
+              </p>
+              <p>
+                I'm grateful for every laugh, every silly moment, every random conversation, and even the arguments that
+                make
+                absolutely no sense five minutes later.
+              </p>
+              <p>
+                You deserve a year full of peace, confidence, exciting adventures, genuine people, and the kind of
+                happiness
+                that feels like home.
+              </p>
+              <p class="letter-bold">
+                And no matter how grown-up we get, you'll always have me holding your back baccha.
+              </p>
+            </div>
+            <p class="letter-signoff handwritten">
+              Your favourite sibling who is just blessed to have u in his life. Obviously. ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT IV: BIRTHDAY FINALE (INTERACTIVE CANDLES + FIREWORKS)
+    ==================================================================== -->
+    <section class="section finale-section" id="act-finale" data-scene="FINALE // MAKE A WISH">
+      <canvas id="finale-canvas" class="finale-canvas" aria-hidden="true"></canvas>
+
+      <div class="container finale-content" data-reveal>
+        <p class="scene-tag soft-tag">FINALE • MAKE A WISH</p>
+        <h2 class="display-xl finale-heading" id="finale-heading">
+          Make a Wish, <em>Princess.</em>
+        </h2>
+        <p class="section-sub finale-sub" id="finale-sub">
+          Tap each candle to blow it out — or hit the big button to unleash the birthday finale.
+        </p>
+
+        <!-- Interactive Cinema Cake & Candles -->
+        <div class="cake-stage" id="cake-stage">
+          <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles">
+            <button type="button" class="candle lit" data-candle="1" aria-label="Candle 1, lit. Click to blow out.">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="wick"></span>
+              <span class="wax"></span>
+            </button>
+            <button type="button" class="candle lit" data-candle="2" aria-label="Candle 2, lit. Click to blow out.">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="wick"></span>
+              <span class="wax"></span>
+            </button>
+            <button type="button" class="candle lit" data-candle="3" aria-label="Candle 3, lit. Click to blow out.">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="wick"></span>
+              <span class="wax"></span>
+            </button>
+            <button type="button" class="candle lit" data-candle="4" aria-label="Candle 4, lit. Click to blow out.">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="wick"></span>
+              <span class="wax"></span>
+            </button>
+            <button type="button" class="candle lit" data-candle="5" aria-label="Candle 5, lit. Click to blow out.">
+              <span class="flame"><span class="flame-inner"></span></span>
+              <span class="wick"></span>
+              <span class="wax"></span>
+            </button>
+          </div>
+          <div class="cake-tier-top" aria-hidden="true">
+            <div class="icing-drips"></div>
+          </div>
+          <div class="cake-tier-bottom" aria-hidden="true">
+            <span class="cake-monogram">P</span>
+          </div>
+          <div class="cake-plate" aria-hidden="true"></div>
+        </div>
+
+        <div class="finale-actions">
+          <button type="button" class="btn-premiere" id="blow-all-btn">
+            Blow Out All Candles &amp; Launch Finale
+          </button>
+          <a href="surprise.html" class="btn-secondary">
+            One Last Surprise 🎁
+          </a>
+          <button type="button" class="btn-ghost" id="relight-btn" hidden>
+            Relight Candles (One More Wish)
+          </button>
+        </div>
+
+        <!-- Post-Blowout Rolling Credits Reveal -->
+        <div class="end-credits" id="end-credits" hidden>
+          <div class="credits-card">
+            <p class="soft-tag credit-kicker">MADE WITH LOVE &amp; CHAOS</p>
+            <h3 class="display-lg">Happy Birthday, Princess!</h3>
+            <p>
+              May your year be loud with laughter, rich with good food, and absurdly good to you.
+            </p>
+            <div class="credits-roll">
+              <div><span>Star of the Show</span><span>Princess (a.k.a. Kaddu)</span></div>
+              <div><span>Made With Love By</span><span>Your Favorite Brother</span></div>
+              <div><span>Signature Move</span><span>100% Unfiltered Chaos</span></div>
+              <div><span>Always &amp; Forever</span><span>Best Brother-Sister Duo</span></div>
+            </div>
+            <div class="credits-buttons">
+              <a href="surprise.html" class="btn-premiere">
+                One Last Surprise 🎁
+              </a>
+              <button type="button" class="btn-secondary" id="more-fireworks-btn">
+                More Fireworks! ✨
+              </button>
+              <button type="button" class="btn-ghost" id="replay-premiere-btn">
+                Replay From Start ↺
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cinematic Lightbox Modal (<dialog>) -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Photo viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption>
+          <span class="soft-tag" id="lightbox-tag"></span>
+          <p class="handwritten" id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer soft-tag">
+    <span>Made by her brother ♥ for Princess (Kaddu)</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
