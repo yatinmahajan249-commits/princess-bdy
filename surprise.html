@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0818" />
+  <title>One Last Surprise for Princess 🐼🎁</title>
+  <meta name="description" content="A panda and three birthday gift boxes for Princess (Kaddu)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="surprise-page">
+  <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
+  <canvas id="surprise-confetti" class="finale-canvas" aria-hidden="true"></canvas>
+
+  <header class="cinema-hud">
+    <div class="hud-left">
+      <a href="index.html" class="hud-btn" style="text-decoration: none;">
+        <span>← Back to Birthday Page</span>
+      </a>
+    </div>
+    <div class="hud-actions">
+      <span class="hud-btn" id="boxes-counter" aria-live="polite">0 / 3 Opened</span>
+      <button type="button" class="hud-btn" id="toggle-audio" aria-pressed="false" title="Toggle gentle music">
+        <span aria-hidden="true">♪</span>
+        <span class="btn-text">Music: Off</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="surprise-main">
+    <section class="section surprise-hero">
+      <div class="container surprise-container">
+        <p class="scene-tag soft-tag">ONE LAST SURPRISE • FOR KADDU</p>
+
+        <!-- Cute Animated SVG Panda -->
+        <div class="panda-stage" aria-hidden="true">
+          <svg class="panda-svg" viewBox="0 0 220 200" width="200" height="182" role="img" aria-label="Cute panda holding a heart">
+            <!-- Ears -->
+            <circle cx="58" cy="48" r="24" fill="#1b1626" />
+            <circle cx="162" cy="48" r="24" fill="#1b1626" />
+            <circle cx="58" cy="48" r="12" fill="#f472b6" opacity="0.35" />
+            <circle cx="162" cy="48" r="12" fill="#f472b6" opacity="0.35" />
+            <!-- Body -->
+            <ellipse cx="110" cy="148" rx="54" ry="42" fill="#fdf8ff" />
+            <path d="M62 132 Q110 154 158 132 Q156 178 110 184 Q64 178 62 132 Z" fill="#1b1626" opacity="0.92" />
+            <!-- Head -->
+            <ellipse cx="110" cy="86" rx="58" ry="48" fill="#fdf8ff" />
+            <!-- Eye Patches -->
+            <ellipse cx="86" cy="84" rx="16" ry="19" transform="rotate(-14 86 84)" fill="#1b1626" />
+            <ellipse cx="134" cy="84" rx="16" ry="19" transform="rotate(14 134 84)" fill="#1b1626" />
+            <!-- Eyes -->
+            <circle cx="88" cy="82" r="5.5" fill="#ffffff" />
+            <circle cx="132" cy="82" r="5.5" fill="#ffffff" />
+            <circle cx="89" cy="81" r="2.2" fill="#1b1626" />
+            <circle cx="131" cy="81" r="2.2" fill="#1b1626" />
+            <!-- Blush -->
+            <ellipse cx="70" cy="98" rx="9" ry="5" fill="#f472b6" opacity="0.5" />
+            <ellipse cx="150" cy="98" rx="9" ry="5" fill="#f472b6" opacity="0.5" />
+            <!-- Nose & Smile -->
+            <ellipse cx="110" cy="96" rx="7" ry="4.5" fill="#1b1626" />
+            <path d="M101 103 Q110 112 119 103" fill="none" stroke="#1b1626" stroke-width="3" stroke-linecap="round" />
+            <!-- Paws holding a glowing pink heart -->
+            <ellipse cx="74" cy="146" rx="16" ry="13" transform="rotate(-22 74 146)" fill="#1b1626" />
+            <ellipse cx="146" cy="146" rx="16" ry="13" transform="rotate(22 146 146)" fill="#1b1626" />
+            <path
+              class="panda-heart"
+              d="M110 164 C110 164 88 148 88 134 C88 126 95 121 102 121 C106.5 121 109 124 110 127 C111 124 113.5 121 118 121 C125 121 132 126 132 134 C132 148 110 164 110 164 Z"
+              fill="#f472b6"
+            />
+          </svg>
+        </div>
+
+        <h1 class="display-xl">
+          Three Gifts for <em>Princess.</em>
+        </h1>
+        <p class="lead-text" style="margin-inline: auto;">
+          Our little panda saved three special gift boxes for you, Kaddu. Open all three to see what your brother hid inside!
+        </p>
+
+        <!-- Three Interactive Gift Boxes -->
+        <div class="gift-boxes-grid" role="group" aria-label="Three birthday gift boxes">
+          <button type="button" class="gift-box-btn" data-box="1" aria-expanded="false">
+            <span class="gift-lid">🎀</span>
+            <span class="gift-body">🎁</span>
+            <span class="gift-title">Gift Box 01</span>
+            <span class="gift-sub">For My Princess</span>
+            <span class="gift-status">Tap to open</span>
+          </button>
+
+          <button type="button" class="gift-box-btn" data-box="2" aria-expanded="false">
+            <span class="gift-lid">🎀</span>
+            <span class="gift-body">🎁</span>
+            <span class="gift-title">Gift Box 02</span>
+            <span class="gift-sub">For My Favorite Chaos</span>
+            <span class="gift-status">Tap to open</span>
+          </button>
+
+          <button type="button" class="gift-box-btn" data-box="3" aria-expanded="false">
+            <span class="gift-lid">🎀</span>
+            <span class="gift-body">🎁</span>
+            <span class="gift-title">Gift Box 03</span>
+            <span class="gift-sub">Letter &amp; Our Memories</span>
+            <span class="gift-status">Tap to open</span>
+          </button>
+        </div>
+
+        <!-- Revealed Gift Panels -->
+        <div class="gift-reveals-stack" id="gift-reveals-stack">
+          <!-- Box 1 Content -->
+          <article class="gift-reveal-card" id="reveal-box-1" hidden>
+            <p class="soft-tag scene-tag">GIFT BOX 01 • OPENED</p>
+            <h2 class="display-lg handwritten letter-hand-title">To the girl I call Princess...</h2>
+            <p>
+              Even though I tease you every chance I get and call you <strong>Kaddu</strong> just to annoy you,
+              having you as my sister is genuinely one of the best things in my life. You bring warmth, laughter,
+              and effortless magic wherever you go. Never lose that soft heart of yours. 💖
+            </p>
+          </article>
+
+          <!-- Box 2 Content -->
+          <article class="gift-reveal-card" id="reveal-box-2" hidden>
+            <p class="soft-tag scene-tag">GIFT BOX 02 • OPENED</p>
+            <h2 class="display-lg handwritten letter-hand-title">For my favorite long-distance Chaos...</h2>
+            <p>
+              We may live miles apart, but honestly, half my favorite memories happen right through a phone screen —
+              teasing each other on video calls, showing off random things, laughing at nothing, and pretending we aren't
+              counting the days till we're annoying each other in person again. Distance doesn't stand a chance against us. 🐼✨
+            </p>
+          </article>
+
+          <!-- Box 3 Content: Long Letter + Photos of Us Together -->
+          <article class="gift-reveal-card gift-reveal-grand" id="reveal-box-3" hidden>
+            <p class="soft-tag scene-tag">GIFT BOX 03 • THE LONG LETTER &amp; OUR MEMORIES</p>
+            <h2 class="display-lg handwritten letter-hand-title">Dear Princess (my Kaddu),</h2>
+
+            <div class="long-letter-body">
+              <p>
+                If you're reading this third box, it means you opened all three gifts — which is very on-brand for you because
+                there is zero chance you were going to leave a surprise unopened.
+              </p>
+              <p>
+                I wanted this last box to hold the things I don't always say properly on regular days. Living apart as
+                long-distance siblings isn't always easy, yet somehow you never feel far away. Whether it's our chaotic
+                video calls, teasing each other over the smallest things, or just sitting on a call while doing our own
+                work, those moments with you mean more to me than I probably ever show.
+              </p>
+              <p>
+                You are equal parts Princess, pure Chaos, and my favorite Kaddu — strong when life gets heavy, hilarious
+                when everyone needs a laugh, and deeply caring for the people you love. I hope this year brings you
+                every dream you've worked quietly toward, mornings that feel peaceful, and reasons to smile that sunflower
+                smile every single day.
+              </p>
+              <p>
+                No matter where life takes us or how many miles sit between our cities, you will always have your brother
+                cheering the loudest for you, protecting your peace, and waiting for our next video call. Happy Birthday, baccha.
+              </p>
+              <p class="letter-signoff handwritten">
+                With all my love, your brother forever ❤️
+              </p>
+            </div>
+
+            <div class="us-memories-header">
+              <h3 class="display-lg">Us Together • Memories With You</h3>
+              <p class="section-sub">A few frames of my favorite person and me.</p>
+            </div>
+
+            <div class="us-memories-grid">
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/first-photo.jpg')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/first-photo.jpg" alt="First photo of us together" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">First Photo — always my favorite duo ♥</p>
+                </figcaption>
+              </figure>
+
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/mirror-mischief.webp')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/mirror-mischief.webp" alt="Mirror selfie mischief together" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">Two legends, one mirror, zero seriousness ✌️</p>
+                </figcaption>
+              </figure>
+
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/video-call-chaos.webp')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/video-call-chaos.webp" alt="Our long-distance video call chaos" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">Miles apart, still pure video-call Chaos 😂</p>
+                </figcaption>
+              </figure>
+
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/collage-winter-chibi.jpg')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/collage-winter-chibi.jpg" alt="Cozy sweater selfie together" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">Better together — always good vibes ♥</p>
+                </figcaption>
+              </figure>
+
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/collage-tropical-chibi.jpg')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/collage-tropical-chibi.jpg" alt="Smiling together with chibi stickers" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">You + me, even in cartoon form ✨</p>
+                </figcaption>
+              </figure>
+
+              <figure class="cinema-frame">
+                <div class="photo-slot">
+                  <div class="photo-backdrop" style="background-image: url('images/collage-choke-laugh.jpg')" aria-hidden="true"></div>
+                  <img class="uploaded-photo contain-photo" src="images/collage-choke-laugh.jpg" alt="Brother playfully pretending to strangle sister while both laugh" />
+                </div>
+                <figcaption class="frame-caption">
+                  <p class="caption-text handwritten">Peak sibling energy in one candid frame 😂</p>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer soft-tag">
+    <span>Made by her brother ♥ for Princess (Kaddu)</span>
+  </footer>
+
+  <script src="surprise.js"></script>
+</body>
+</html>
