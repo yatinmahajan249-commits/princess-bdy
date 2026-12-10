@@ -95,7 +95,11 @@
       });
     }
 
-    return { toggle, playSparkle };
+    return {
+      isOn: () => isPlaying,
+      toggle,
+      playSparkle
+    };
   })();
 
   // Ambient Starlight
@@ -207,6 +211,15 @@
       const on = AudioEngine.toggle();
       audioBtn.setAttribute("aria-pressed", String(on));
       audioBtn.querySelector(".btn-text").textContent = on ? "Music: On" : "Music: Off";
+    });
+
+    const surpriseVideo = document.getElementById("surprise-video");
+    surpriseVideo?.addEventListener("play", () => {
+      if (AudioEngine.isOn()) {
+        AudioEngine.toggle();
+        audioBtn.setAttribute("aria-pressed", "false");
+        audioBtn.querySelector(".btn-text").textContent = "Music: Off";
+      }
     });
 
     const counterEl = document.getElementById("boxes-counter");
