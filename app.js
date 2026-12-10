@@ -476,6 +476,187 @@
   })();
 
   // =========================================================================
+  // LIVING ASCII PORTRAIT INTRO (90° CW ROTATED VIDEO + SCATTER DRAW-IN)
+  // =========================================================================
+  const AsciiIntro = (() => {
+    const RAMP = " .:-=+*#%@";
+    const INTRO_MS = 4500;
+    const canvas = document.getElementById("ascii-portrait");
+    const video = document.getElementById("ascii-source-video");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const offCanvas = document.createElement("canvas");
+    const offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
+
+    let running = false;
+    let rafId = 0;
+    let startTime = 0;
+    let cols = 0;
+    let rows = 0;
+    let appear = [];
+    let lastChars = null;
+    let smoothLo = 15;
+    let smoothHi = 225;
+    let lastDrawMs = 0;
+
+    function buildGrid() {
+      if (!canvas || !video || !video.videoWidth || !video.videoHeight) return;
+      const stage = canvas.parentElement;
+      const stageW = stage ? stage.clientWidth : window.innerWidth;
+      const stageH = stage ? stage.clientHeight : window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(stageW * dpr);
+      canvas.height = Math.floor(stageH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Video is landscape; rotated 90° anticlockwise becomes upright portrait (rotW = videoHeight, rotH = videoWidth)
+      const rotW = video.videoHeight;
+      const rotH = video.videoWidth;
+      cols = stageW < 640 ? 84 : 132;
+      rows = Math.max(28, Math.round(cols * (rotH / rotW) * 0.56));
+
+      offCanvas.width = cols;
+      offCanvas.height = rows;
+
+      appear = Array.from({ length: rows }, () =>
+        Array.from({ length: cols }, () => Math.random())
+      );
+      lastChars = null;
+    }
+
+    function sampleFrame() {
+      if (!video.videoWidth || video.readyState < 2) return null;
+      if (!cols || !rows) buildGrid();
+      if (!cols || !rows) return null;
+
+      // Rotate 90 degrees anticlockwise into offscreen cols x rows buffer
+      offCtx.clearRect(0, 0, cols, rows);
+      offCtx.save();
+      offCtx.translate(0, rows);
+      offCtx.rotate(-Math.PI / 2);
+      offCtx.drawImage(video, 0, 0, rows, cols);
+      offCtx.restore();
+
+      const img = offCtx.getImageData(0, 0, cols, rows).data;
+      const total = cols * rows;
+      const lum = new Float32Array(total);
+      let sum = 0;
+
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        const g = 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2];
+        lum[i] = g;
+        sum += g;
+      }
+
+      // Skip blackout frames
+      if (sum / total < 10 && lastChars) {
+        return lastChars;
+      }
+
+      const sorted = Float32Array.from(lum).sort();
+      const lo = sorted[Math.floor(total * 0.02)];
+      const hi = Math.max(lo + 12, sorted[Math.floor(total * 0.98)]);
+      smoothLo = smoothLo * 0.85 + lo * 0.15;
+      smoothHi = smoothHi * 0.85 + hi * 0.15;
+      const invSpan = 1 / Math.max(12, smoothHi - smoothLo);
+
+      const chars = new Uint8Array(total);
+      const maxIdx = RAMP.length - 1;
+      for (let i = 0; i < total; i++) {
+        const norm = Math.min(1, Math.max(0, (lum[i] - smoothLo) * invSpan));
+        chars[i] = Math.round(norm * maxIdx);
+      }
+      lastChars = chars;
+      return chars;
+    }
+
+    function render(now) {
+      if (!running) return;
+      rafId = requestAnimationFrame(render);
+
+      // Target ~28fps to keep mobile smooth and battery-friendly
+      if (now - lastDrawMs < 34) return;
+      lastDrawMs = now;
+
+      const stage = canvas.parentElement;
+      const stageW = stage ? stage.clientWidth : window.innerWidth;
+      const stageH = stage ? stage.clientHeight : window.innerHeight;
+      if (!canvas.width) buildGrid();
+
+      ctx.fillStyle = "#0a0818";
+      ctx.fillRect(0, 0, stageW, stageH);
+
+      const chars = sampleFrame();
+      if (!chars) return;
+
+      const reveal = prefersReducedMotion ? 1 : Math.min(1, (now - startTime) / INTRO_MS);
+      const maxFontByW = (stageW * 0.94) / (cols * 0.6);
+      const maxFontByH = (stageH * 0.92) / (rows * 1.05);
+      const fontSize = Math.max(5.5, Math.min(maxFontByW, maxFontByH));
+      const lineH = fontSize * 1.04;
+      const charW = fontSize * 0.6;
+      const gridW = cols * charW;
+      const gridH = rows * lineH;
+      const offsetX = (stageW - gridW) * 0.5;
+      const offsetY = (stageH - gridH) * 0.5;
+
+      ctx.font = `600 ${fontSize.toFixed(1)}px "Courier New", Consolas, monospace`;
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(246, 224, 238, 0.92)";
+
+      for (let r = 0; r < rows; r++) {
+        let rowStr = "";
+        let anyInRow = false;
+        const rowOffset = r * cols;
+        for (let c = 0; c < cols; c++) {
+          const k = chars[rowOffset + c];
+          if (k > 0 && appear[r][c] <= reveal) {
+            rowStr += RAMP[k];
+            anyInRow = true;
+          } else {
+            rowStr += " ";
+          }
+        }
+        if (anyInRow) {
+          ctx.fillText(rowStr, offsetX, offsetY + r * lineH);
+        }
+      }
+    }
+
+    function start() {
+      if (!canvas || !video || !ctx) return;
+      running = true;
+      startTime = performance.now();
+      video.muted = true;
+      video.volume = 0;
+      if (video.videoWidth) buildGrid();
+      video.play().catch(() => {});
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(render);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(rafId);
+      video?.pause();
+    }
+
+    if (video) {
+      video.addEventListener("loadedmetadata", buildGrid);
+      window.addEventListener("resize", () => {
+        if (running) buildGrid();
+      });
+      // Fallback unlock for mobile browsers that defer autoplay until first touch
+      window.addEventListener("pointerdown", () => {
+        if (running && video.paused) video.play().catch(() => {});
+      }, { passive: true });
+    }
+
+    return { start, stop };
+  })();
+
+  // =========================================================================
   // OPENING CURTAIN, SCROLL & INTERACTIVE WIRING
   // =========================================================================
   function initOpeningCurtain() {
@@ -489,8 +670,22 @@
     const audioBtn = document.getElementById("toggle-audio");
 
     function dismissCurtain() {
-      curtain.classList.add("is-dismissed");
-      document.body.classList.remove("is-locked");
+      document.getElementById("hero")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+
+    // Pause ASCII loop when scrolled past the opening stage to save mobile battery
+    const stageEl = document.getElementById("ascii-stage");
+    if (stageEl) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) AsciiIntro.start();
+            else AsciiIntro.stop();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      visObs.observe(stageEl);
     }
 
     startBtn.addEventListener("click", () => {
@@ -537,9 +732,8 @@
     skipBtn.addEventListener("click", dismissCurtain);
 
     document.getElementById("replay-premiere-btn").addEventListener("click", () => {
-      window.scrollTo(0, 0);
-      curtain.classList.remove("is-dismissed");
-      document.body.classList.add("is-locked");
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      AsciiIntro.start();
     });
   }
 
@@ -701,6 +895,7 @@
     renderGallery();
     renderCollage();
     initOpeningCurtain();
+    AsciiIntro.start();
     initScrollAndHUD();
     initInteractiveControls();
     initAmbientParticles();

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body class="is-locked">
+<body>
   <!-- Subtle animated 35mm film grain overlay -->
   <div class="film-grain" aria-hidden="true"></div>
   <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
@@ -39,10 +39,28 @@
   </header>
 
   <!-- ===================================================================
-       OPENING CURTAIN (COSMIC STARLIGHT & LOVABLE INTRO)
+       OPENING CURTAIN (LIVING ASCII PORTRAIT AT TOP + HEADING BELOW)
   ==================================================================== -->
   <section class="opening-curtain" id="opening-curtain" aria-label="Opening Welcome">
-    <div class="curtain-stage">
+    <div class="ascii-stage" id="ascii-stage">
+      <canvas id="ascii-portrait" class="ascii-portrait-canvas" aria-hidden="true"></canvas>
+      <video
+        id="ascii-source-video"
+        src="video/intro-princess.mp4"
+        muted
+        loop
+        playsinline
+        preload="auto"
+        hidden
+        aria-hidden="true"
+      ></video>
+      <div class="curtain-vignette" aria-hidden="true"></div>
+      <a href="#curtain-heading-stage" class="ascii-scroll-hint soft-tag">
+        Scroll down ↓
+      </a>
+    </div>
+
+    <div class="curtain-stage" id="curtain-heading-stage">
       <!-- Phase 1: Welcome Card -->
       <div class="studio-card" id="studio-card">
         <p class="eyebrow soft-tag">A GESTURE OF LOVE CREATED BY YOUR ALOO</p>
